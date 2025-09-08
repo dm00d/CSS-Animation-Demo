@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>
+            Blinking and Scrolling Text
+        </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body{
+                display:flex;
+                font-family:Times New Roman, Times, serif;
+                margin:5vh;
+                padding:10%;
+                overflow:hidden;
+            }
+
+            .scrollable-text{
+                position:absolute;
+                white-space:nowrap;
+                animation:scrollText 10s linear infinite;
+            }
+
+            .blinking-text{
+                animation:blinkText 1s alternate infinite;
+                animation:colorChange 3s linear infinite;
+                animation:pulseSize 2s ease-in-out infinite;
+                animation:rotateText 4s linear infinite;
+                display:inline-block;
+                animation:glow 2s ease-in-out infinite;
+                animation:bounce 2s ease-in-out infinite;
+            }
+
+            @keyframes scrollText{
+                0%{
+                    transform:translatex(100%);
+                }
+                100%{
+                    transform:translatex(-100%);
+                }
+            }
+
+            @keyframes blinkText{
+                0%,100%{
+                    opacity:1;
+                }
+                50%{
+                    opacity:0;
+                }
+            }
+
+            @keyframes colorChange{
+                0%{color:purple;}
+                50%{color:violet;}
+                100%{color:pink;}
+            }
+
+            @keyframes pulseSize{
+                0%{font-size:20px;}
+                50%{font-size:30px;}
+                100%{font-size:20px;}
+            }
+
+            @keyframes rotateText{
+                from{transform:rotate(0deg);}
+                to{transform:rotate(360deg);}
+            }
+
+            @keyframes glow{
+                0%{text-shadow: 0 0 5px darkblue;}
+                50%{text-shadow: 0 0 5px blue;}
+                100%{text-shadow: 0 0 5px powderblue;}
+            }
+
+            @keyframes bounce{
+                0%{transform:translatey(0);}
+                50%{transform:translatey(-50px);}
+                100%{transform:translatey(0);}
+            }
+        </style>
+    </head>
+    <body>
+        <div class="scrollable-text">
+            This is a scrollable text.
+        </div>
+        <div class="blinking-text">
+            <p>This is a blinking text that blinks at regular intervals.</p>
+            <p>Show results in a different line.</p>
+        </div>
+    </body>
+</html>
